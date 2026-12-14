@@ -1,0 +1,12 @@
+{
+  "principals": [{"name": "t1-user", "tenant": "t1"}],
+  "resources": [
+    {"name": "t2/doc", "tenant": "t2"},
+    {"name": "shared/blob", "tenant": null}
+  ],
+  "policies": [
+    {"principal": "t1-user", "resource": "t2/doc", "allow": ["read"]},
+    {"principal": "*", "resource": "shared/blob", "allow": ["read"]}
+  ],
+  "credentials": {"k1": ["t1", "t2"]}
+}
