@@ -6,20 +6,24 @@
 
 ```bash
 cd isolationgap
-python -m pip install -e .
+python -m pip install "isolationgap @ git+https://github.com/xuange-hu/isolationgap@v1"
 python -m isolationgap --matrix config/matrix.json
 python -m isolationgap --matrix config/matrix.json --format json
 python -m isolationgap --matrix config/matrix.json --fail-on critical
 ```
 
-第一条命令节选输出：
+第一条命令输出：
 
 ```text
 isolationgap report
   scanned   : 4
-  findings  : 2
-  [critical  ] IG001 matrix.json:2 cross-tenant read allowed
-             evidence: principal=t1-user resource=t2/doc allow=read
+  findings  : 3
+  [critical] IG001 matrix.json:1 cross-tenant read allowed
+             evidence: t1-user(t1) -> t2/doc(t2) allow=['read']
+  [high    ] IG003 matrix.json:2 wildcard principal in policy
+             evidence: wildcard principal on shared/blob
+  [medium  ] IG004 matrix.json:1 shared credential across tenants
+             evidence: k1 in tenants=['t1', 't2']
 ```
 
 ## 规则表
