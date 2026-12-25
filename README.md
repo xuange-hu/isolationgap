@@ -1,5 +1,8 @@
 # isolationgap
 
+
+[![ci](https://github.com/xuange-hu/isolationgap/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/xuange-hu/isolationgap/actions/workflows/ci.yml) [![v1](https://img.shields.io/badge/tag-v1-blue)](https://github.com/xuange-hu/isolationgap/releases/tag/v1)
+
 **租户之间的隔离靠「资源标签 + 访问策略」两道门。isolationgap 用资源×主体矩阵找出「能跨租户读」的那个交叉点。** 零依赖 Python 3.10+；text/json 双出口共用同一份 Report；每条结论带可复核证据。
 
 ## 三步跑通
